@@ -1,4 +1,5 @@
 
+import { useState } from 'react'
 import './App.css'
 
 const restaurants = [
@@ -10,6 +11,7 @@ const restaurants = [
     price: '₹250 for one',
     image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600',
     offer: '50% OFF up to ₹100',
+    category: 'Biryani',
   },
   {
     name: 'Pizza Paradise',
@@ -19,6 +21,7 @@ const restaurants = [
     price: '₹200 for one',
     image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600',
     offer: '40% OFF up to ₹80',
+    category: 'Pizza',
   },
   {
     name: 'Burger House',
@@ -28,6 +31,7 @@ const restaurants = [
     price: '₹180 for one',
     image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600',
     offer: '30% OFF up to ₹100',
+    category: 'Burger',
   },
 ]
 
@@ -41,6 +45,14 @@ const categories = [
 ]
 
 function App() {
+  const [search, setSearch] = useState('')
+
+  const filteredRestaurants = restaurants.filter((restaurant) =>
+    `${restaurant.name} ${restaurant.cuisine} ${restaurant.category}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  )
+
   return (
     <div className="app">
       <header className="navbar">
@@ -60,13 +72,20 @@ function App() {
         <div className="hero-content">
           <h2>Discover the best food & drinks</h2>
           <p>Order your favourite food from the best restaurants near you.</p>
+
           <div className="search-box">
             <span>📍</span>
             <input placeholder="Enter your location" />
             <span className="search-divider">|</span>
             <span>🔍</span>
-            <input placeholder="Search for restaurants or dishes" />
-            <button>Search</button>
+            <input
+              placeholder="Search restaurants or dishes"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <button onClick={() => document.getElementById('restaurants').scrollIntoView()}>
+              Search
+            </button>
           </div>
         </div>
       </section>
@@ -86,8 +105,9 @@ function App() {
 
         <section className="restaurants" id="restaurants">
           <h2>Popular restaurants near you</h2>
+
           <div className="restaurant-grid">
-            {restaurants.map((restaurant) => (
+            {filteredRestaurants.map((restaurant) => (
               <article className="restaurant-card" key={restaurant.name}>
                 <div className="restaurant-image">
                   <img src={restaurant.image} alt={restaurant.name} />
@@ -105,6 +125,10 @@ function App() {
               </article>
             ))}
           </div>
+
+          {filteredRestaurants.length === 0 && (
+            <p className="no-results">No restaurants found. Try another search.</p>
+          )}
         </section>
       </main>
 
