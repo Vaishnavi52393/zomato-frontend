@@ -46,22 +46,39 @@ const categories = [
 
 function App() {
   const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('')
 
-  const filteredRestaurants = restaurants.filter((restaurant) =>
-    `${restaurant.name} ${restaurant.cuisine} ${restaurant.category}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  )
+  const filteredRestaurants = restaurants.filter((restaurant) => {
+    const searchText = search.trim().toLowerCase()
+
+    const matchesSearch =
+      !searchText ||
+      restaurant.name.toLowerCase().includes(searchText) ||
+      restaurant.cuisine.toLowerCase().includes(searchText) ||
+      restaurant.category.toLowerCase().includes(searchText)
+
+    const matchesCategory =
+      !selectedCategory || restaurant.category === selectedCategory
+
+    return matchesSearch && matchesCategory
+  })
+
+  const clearFilters = () => {
+    setSearch('')
+    setSelectedCategory('')
+  }
 
   return (
     <div className="app">
       <header className="navbar">
         <h1 className="logo">zomato</h1>
         <div className="location">📍 Chhatrapati Sambhajinagar</div>
+
         <nav>
           <a href="#restaurants">Restaurants</a>
           <a href="#categories">Categories</a>
         </nav>
+
         <div className="auth">
           <button className="login">Log in</button>
           <button className="signup">Sign up</button>
@@ -76,14 +93,23 @@ function App() {
           <div className="search-box">
             <span>📍</span>
             <input placeholder="Enter your location" />
+
             <span className="search-divider">|</span>
             <span>🔍</span>
+
             <input
               placeholder="Search restaurants or dishes"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
-            <button onClick={() => document.getElementById('restaurants').scrollIntoView()}>
+
+            <button
+              onClick={() =>
+                document.getElementById('restaurants').scrollIntoView({
+                  behavior: 'smooth',
+                })
+              }
+            >
               Search
             </button>
           </div>
@@ -93,18 +119,34 @@ function App() {
       <main className="container">
         <section className="categories" id="categories">
           <h2>What's on your mind?</h2>
+
           <div className="category-grid">
             {categories.map((item) => (
-              <div className="category-card" key={item.name}>
+              <button
+                className={`category-card ${
+                  selectedCategory === item.name ? 'active' : ''
+                }`}
+                key={item.name}
+                onClick={() => {
+                  setSelectedCategory(
+                    selectedCategory === item.name ? '' : item.name
+                  )
+                  setSearch('')
+                }}
+              >
                 <span>{item.emoji}</span>
                 <h3>{item.name}</h3>
-              </div>
+              </button>
             ))}
           </div>
         </section>
 
         <section className="restaurants" id="restaurants">
-          <h2>Popular restaurants near you</h2>
+          <h2>
+            {selectedCategory
+              ? `${selectedCategory} Restaurants`
+              : 'Popular restaurants near you'}
+          </h2>
 
           <div className="restaurant-grid">
             {filteredRestaurants.map((restaurant) => (
@@ -113,11 +155,14 @@ function App() {
                   <img src={restaurant.image} alt={restaurant.name} />
                   <span className="offer">{restaurant.offer}</span>
                 </div>
+
                 <div className="restaurant-info">
                   <h3>{restaurant.name}</h3>
                   <span className="rating">★ {restaurant.rating}</span>
                 </div>
+
                 <p>{restaurant.cuisine}</p>
+
                 <div className="restaurant-info">
                   <span>{restaurant.price}</span>
                   <span>{restaurant.time}</span>
@@ -127,7 +172,15 @@ function App() {
           </div>
 
           {filteredRestaurants.length === 0 && (
-            <p className="no-results">No restaurants found. Try another search.</p>
+            <p className="no-results">
+              No restaurants found. Try another search.
+            </p>
+          )}
+
+          {(search || selectedCategory) && (
+            <button className="clear-filter" onClick={clearFilters}>
+              Clear Filters
+            </button>
           )}
         </section>
       </main>
