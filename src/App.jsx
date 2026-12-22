@@ -1,121 +1,119 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 
+const restaurants = [
+  {
+    name: 'The Royal Kitchen',
+    cuisine: 'North Indian, Mughlai',
+    rating: '4.5',
+    time: '25-30 min',
+    price: '₹250 for one',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600',
+    offer: '50% OFF up to ₹100',
+  },
+  {
+    name: 'Pizza Paradise',
+    cuisine: 'Pizza, Italian, Fast Food',
+    rating: '4.3',
+    time: '20-25 min',
+    price: '₹200 for one',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600',
+    offer: '40% OFF up to ₹80',
+  },
+  {
+    name: 'Burger House',
+    cuisine: 'Burgers, Fast Food',
+    rating: '4.2',
+    time: '20-30 min',
+    price: '₹180 for one',
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600',
+    offer: '30% OFF up to ₹100',
+  },
+]
+
+const categories = [
+  { name: 'Pizza', emoji: '🍕' },
+  { name: 'Biryani', emoji: '🍛' },
+  { name: 'Burger', emoji: '🍔' },
+  { name: 'Cake', emoji: '🎂' },
+  { name: 'Chinese', emoji: '🥡' },
+  { name: 'South Indian', emoji: '🥞' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <header className="navbar">
+        <h1 className="logo">zomato</h1>
+        <div className="location">📍 Chhatrapati Sambhajinagar</div>
+        <nav>
+          <a href="#restaurants">Restaurants</a>
+          <a href="#categories">Categories</a>
+        </nav>
+        <div className="auth">
+          <button className="login">Log in</button>
+          <button className="signup">Sign up</button>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+      <section className="hero">
+        <div className="hero-content">
+          <h2>Discover the best food & drinks</h2>
+          <p>Order your favourite food from the best restaurants near you.</p>
+          <div className="search-box">
+            <span>📍</span>
+            <input placeholder="Enter your location" />
+            <span className="search-divider">|</span>
+            <span>🔍</span>
+            <input placeholder="Search for restaurants or dishes" />
+            <button>Search</button>
+          </div>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <main className="container">
+        <section className="categories" id="categories">
+          <h2>What's on your mind?</h2>
+          <div className="category-grid">
+            {categories.map((item) => (
+              <div className="category-card" key={item.name}>
+                <span>{item.emoji}</span>
+                <h3>{item.name}</h3>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="restaurants" id="restaurants">
+          <h2>Popular restaurants near you</h2>
+          <div className="restaurant-grid">
+            {restaurants.map((restaurant) => (
+              <article className="restaurant-card" key={restaurant.name}>
+                <div className="restaurant-image">
+                  <img src={restaurant.image} alt={restaurant.name} />
+                  <span className="offer">{restaurant.offer}</span>
+                </div>
+                <div className="restaurant-info">
+                  <h3>{restaurant.name}</h3>
+                  <span className="rating">★ {restaurant.rating}</span>
+                </div>
+                <p>{restaurant.cuisine}</p>
+                <div className="restaurant-info">
+                  <span>{restaurant.price}</span>
+                  <span>{restaurant.time}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <h2>zomato</h2>
+        <p>Discover great food. Enjoy every moment.</p>
+        <p>© 2026 Zomato DevSecOps Project</p>
+      </footer>
+    </div>
   )
 }
 
