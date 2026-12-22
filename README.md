@@ -1,23 +1,50 @@
-# React + Vite
+# Zomato Frontend Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+A Zomato-inspired food discovery website built using React and Vite.
 
-Currently, two official plugins are available:
+## Features
+- Restaurant listing
+- Restaurant search functionality
+- Category filtering
+- Clear filters functionality
+- Responsive homepage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Testing and Screenshots
 
-## React Compiler
+### Test Case 1: Default Page
+Expected Result: All 3 restaurants should be displayed.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Default Restaurants](screenshots/01-default-restaurants.png)
 
-## Expanding the ESLint configuration
+### Test Case 2: Pizza Category
+Expected Result: Pizza Paradise should be displayed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Pizza Filter](screenshots/02-pizza-filter.png)
 
+### Test Case 3: Biryani Category
+Expected Result: The Royal Kitchen should be displayed.
 
-## Screenshots
+![Biryani Filter](screenshots/03-biryani-filter.png)
 
-### Zomato Homepage
+### Test Case 4: Burger Category
+Expected Result: Burger House should be displayed.
 
-![Zomato Homepage](screenshots/zomato-homepage.png)
+![Burger Filter](screenshots/04-burger-filter.png)
+
+### Test Case 5: Restaurant Search
+Expected Result: Searching for Pizza should display Pizza Paradise.
+
+![Search Pizza](screenshots/05-search-pizza.png)
+
+### Test Case 6: Clear Filters
+Expected Result: All 3 restaurants should be displayed again.
+
+![Clear Filters](screenshots/06-clear-filters.png)
+
+## Technologies Used
+- React.js
+- Vite
+- JavaScript
+- CSS
+- Git and GitHub
