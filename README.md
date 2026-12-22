@@ -48,3 +48,24 @@ Expected Result: All 3 restaurants should be displayed again.
 - JavaScript
 - CSS
 - Git and GitHub
+
+
+## Project Testing Screenshots
+
+### 1. Default Page - All Restaurants
+![Default Restaurants](01-default-restaurants.png)
+
+### 2. Pizza Category Filter
+![Pizza Filter](02-pizza-filter.png)
+
+### 3. Biryani Category Filter
+![Biryani Filter](03-Biryani-Filter.png)
+
+### 4. Burger Category Filter
+![Burger Filter](04-Burger%20Filter.png)
+
+### 5. Search Pizza
+![Search Pizza](05-Search%20Pizza.png)
+
+### 6. Clear Filters
+![Clear Filters](06-Clear%20Filters.png)
